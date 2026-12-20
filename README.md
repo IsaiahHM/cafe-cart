@@ -1,4 +1,4 @@
-# Crumb Cafe
+# Cafe Cart
 
 A 14-day business & investing simulation game for students! Start with **$15.00** and build the most profitable corner café in town.
 

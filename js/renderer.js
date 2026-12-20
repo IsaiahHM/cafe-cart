@@ -414,360 +414,433 @@ export class StreetRenderer {
   }
 
   drawCafeStorefront(ctx, dayProgress, weather) {
-    // Exact center placement: x=268..572, y=104..258 — styled directly from the attached photo!
+    // Full-sized Boutique Cafe Cart (same generous footprint: x=268..572, y=104..258!)
+    // Styled in the exact slate-teal, ivory-cream, terracotta, and lime-green outlined palette!
     const x = 268;
     const y = 104;
     const w = 304;
     const h = 154;
     const ink = '#1f2428';
+    const deckY = y + h - 22; // Bottom of cart body (wheels rest cleanly on y + h = 258)
 
-    // --- Grey Roof Vent Pipe (left of rooftop sign, straight from photo!) ---
-    ctx.fillStyle = '#dce4e6';
+    // Soft ground shadow underneath the cart & wheels
+    ctx.fillStyle = 'rgba(31, 36, 40, 0.16)';
+    ctx.beginPath();
+    ctx.ellipse(x + w / 2, y + h + 2, w / 2 + 10, 6.5, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // --- Rooftop Slate-Teal "CAFE CART" Signboard on Twin Posts ---
+    const signX = x + 46;
+    const signY = y - 34;
+    const signW = w - 92;
+    const signH = 32;
+    ctx.fillStyle = '#475f61';
     ctx.strokeStyle = ink;
     ctx.lineWidth = 2.2;
-    ctx.beginPath();
-    ctx.roundRect(x + 16, y - 34, 18, 28, [6, 2, 0, 0]);
-    ctx.fill();
-    ctx.stroke();
+    ctx.fillRect(signX + 18, signY + signH, 6, 18);
+    ctx.strokeRect(signX + 18, signY + signH, 6, 18);
+    ctx.fillRect(signX + signW - 24, signY + signH, 6, 18);
+    ctx.strokeRect(signX + signW - 24, signY + signH, 6, 18);
 
-    // --- Rooftop Slate-Teal "CAFÉ VENTURE" Signboard (exact photo color & style!) ---
-    const signX = x + 32;
-    const signY = y - 42;
-    const signW = w - 64;
-    const signH = 34;
-    // White parapet strip beneath sign
-    ctx.fillStyle = '#fcfbe8';
-    ctx.fillRect(x + 12, y - 8, w - 24, 14);
-    ctx.strokeRect(x + 12, y - 8, w - 24, 14);
-    // Main slate-teal sign box
     ctx.fillStyle = '#5b7779';
     ctx.fillRect(signX, signY, signW, signH);
-    // Darker bottom shade strip on sign
     ctx.fillStyle = '#475f61';
     ctx.fillRect(signX, signY + signH - 7, signW, 7);
     ctx.strokeStyle = ink;
     ctx.lineWidth = 2.4;
     ctx.strokeRect(signX, signY, signW, signH);
-    // Crisp bold white lettering with subtle dark drop shadow
+
     ctx.font = '700 20px "Fredoka", sans-serif';
     ctx.textAlign = 'center';
     ctx.fillStyle = '#263335';
-    ctx.fillText('CRUMB CAFE', signX + signW / 2 + 1.5, signY + 24.5);
+    ctx.fillText('CAFE CART', signX + signW / 2 + 1.5, signY + 23.5);
     ctx.fillStyle = '#ffffff';
-    ctx.fillText('CRUMB CAFE', signX + signW / 2, signY + 23);
+    ctx.fillText('CAFE CART', signX + signW / 2, signY + 22);
 
-    // --- Hanging Round Espresso-Cup Sign on Curved Bracket (exact photo right side!) ---
+    // --- Hanging Round Espresso-Cup Sign on Curved Bracket (top-right!) ---
     const sway = Math.sin(this.animTime * 1.4) * 0.045;
     ctx.save();
-    ctx.translate(signX + signW, signY + 2);
+    ctx.translate(signX + signW, signY + 4);
     ctx.strokeStyle = ink;
     ctx.lineWidth = 2.4;
     ctx.lineCap = 'round';
-    // Horizontal bar + graceful curved brace
     ctx.beginPath();
     ctx.moveTo(0, 0);
     ctx.lineTo(54, 0);
-    ctx.moveTo(0, 22);
+    ctx.moveTo(0, 20);
     ctx.quadraticCurveTo(10, 0, 32, 0);
     ctx.stroke();
-    // Little curly hook at tip
     ctx.beginPath();
     ctx.arc(54, -4, 4, Math.PI * 0.5, Math.PI * 1.9);
     ctx.stroke();
 
-    // Swinging round medallion sign
     ctx.translate(48, 0);
     ctx.rotate(sway);
     ctx.fillStyle = '#fcfbe8';
     ctx.strokeStyle = ink;
     ctx.lineWidth = 2.5;
     ctx.beginPath();
-    ctx.arc(0, 32, 27, 0, Math.PI * 2);
+    ctx.arc(0, 30, 25, 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
-    // Hanging clip tab
     ctx.fillStyle = '#fcfbe8';
     ctx.beginPath();
-    ctx.roundRect(-3.5, -3, 7, 17, 3);
+    ctx.roundRect(-3.5, -3, 7, 15, 3);
     ctx.fill();
     ctx.stroke();
-    // Slate-teal espresso cup + glossy rim + saucer (exact photo!)
     ctx.fillStyle = '#5b7779';
     ctx.strokeStyle = ink;
-    ctx.lineWidth = 2.1;
+    ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.moveTo(-14, 24);
-    ctx.lineTo(14, 24);
-    ctx.quadraticCurveTo(13, 41, 0, 41);
-    ctx.quadraticCurveTo(-13, 41, -14, 24);
+    ctx.moveTo(-13, 22);
+    ctx.lineTo(13, 22);
+    ctx.quadraticCurveTo(12, 38, 0, 38);
+    ctx.quadraticCurveTo(-12, 38, -13, 22);
     ctx.closePath();
     ctx.fill();
     ctx.stroke();
-    // Cup inner shadow/highlight
     ctx.strokeStyle = '#dfeff0';
     ctx.lineWidth = 1.6;
     ctx.beginPath();
-    ctx.moveTo(-10, 27);
-    ctx.lineTo(10, 27);
+    ctx.moveTo(-9, 25);
+    ctx.lineTo(9, 25);
     ctx.stroke();
-    // Handle
     ctx.strokeStyle = ink;
-    ctx.lineWidth = 2.2;
+    ctx.lineWidth = 2.1;
     ctx.beginPath();
-    ctx.arc(-14, 31, 4.5, Math.PI * 0.5, Math.PI * 1.5);
+    ctx.arc(-13, 29, 4.2, Math.PI * 0.5, Math.PI * 1.5);
     ctx.stroke();
-    // Saucer
     ctx.fillStyle = '#dfeff0';
     ctx.beginPath();
-    ctx.roundRect(-14, 42, 28, 4, 2);
+    ctx.roundRect(-13, 39, 26, 4, 2);
     ctx.fill();
     ctx.stroke();
     ctx.restore();
 
-    // --- Main Warm Ivory-Cream Café Wall (#fcfbe8) ---
-    ctx.fillStyle = '#fcfbe8';
-    ctx.strokeStyle = ink;
-    ctx.lineWidth = 2.6;
-    ctx.fillRect(x, y + 12, w, h - 12);
-    // Subtle soft shadow right under roof cornice
-    ctx.fillStyle = '#ecead2';
-    ctx.fillRect(x + 2, y + 14, w - 4, 7);
-    ctx.strokeRect(x, y + 12, w, h - 12);
-
-    // Signature rounded tan brick pairs on the plaster wall (exact photo!)
-    const drawBrickPair = (bx, by) => {
-      ctx.fillStyle = '#ecc89b';
-      ctx.strokeStyle = '#6e523a';
-      ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      ctx.roundRect(bx, by, 10, 5, 2.5);
-      ctx.fill();
-      ctx.stroke();
-      ctx.fillStyle = '#dfa974';
-      ctx.beginPath();
-      ctx.roundRect(bx + 4, by + 5.5, 10, 5, 2.5);
-      ctx.fill();
-      ctx.stroke();
-    };
-    drawBrickPair(x + 6, y + 32);
-    drawBrickPair(x + 8, y + 74);
-    drawBrickPair(x + 6, y + 114);
-    drawBrickPair(x + 190, y + 72);
-    drawBrickPair(x + w - 22, y + 34);
-    drawBrickPair(x + w - 20, y + 84);
-    drawBrickPair(x + w - 18, y + 116);
-
-    // --- Thick Rounded Slate-Teal Roof Cornice Ledge & Base Plinth (exact photo!) ---
+    // --- Sturdy Canopy Support Poles (Left & Right) ---
     ctx.fillStyle = '#5b7779';
     ctx.strokeStyle = ink;
-    ctx.lineWidth = 2.5;
+    ctx.lineWidth = 2.2;
+    ctx.fillRect(x + 14, y + 36, 9, 58);
+    ctx.strokeRect(x + 14, y + 36, 9, 58);
+    ctx.fillRect(x + w - 23, y + 36, 9, 58);
+    ctx.strokeRect(x + w - 23, y + 36, 9, 58);
+
+    // --- Open-Air Serving Counter Area (Barista + Espresso Machine + Menu Display!) ---
+    const counterY = y + 88;
+
+    // Subtle open-air glass windbreak backdrop behind the counter
+    ctx.fillStyle = 'rgba(126, 210, 246, 0.38)';
+    ctx.fillRect(x + 23, y + 40, w - 46, counterY - (y + 40));
+
+    // Sleek Espresso Machine on left side of counter + rising steam
+    ctx.fillStyle = '#5b7779';
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.roundRect(x - 10, y + 2, w + 20, 14, 6);
+    ctx.roundRect(x + 32, counterY - 30, 36, 30, [4, 4, 0, 0]);
     ctx.fill();
     ctx.stroke();
-    // Subtle lighter top highlight on roof ledge
-    ctx.fillStyle = '#739395';
-    ctx.fillRect(x - 4, y + 4, w + 8, 3);
+    ctx.fillStyle = '#dfeff0';
+    ctx.fillRect(x + 37, counterY - 24, 26, 9);
+    ctx.strokeRect(x + 37, counterY - 24, 26, 9);
+    // Little coffee cup under portafilter
+    ctx.fillStyle = '#fcfbe8';
+    ctx.fillRect(x + 46, counterY - 10, 8, 9);
+    ctx.strokeRect(x + 46, counterY - 10, 8, 9);
+    if (this.engine.phase === 'open') {
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+      ctx.lineWidth = 1.8;
+      const steamOff = (this.animTime * 11) % 10;
+      ctx.beginPath();
+      ctx.moveTo(x + 50, counterY - 33 - steamOff);
+      ctx.quadraticCurveTo(x + 54, counterY - 39 - steamOff, x + 49, counterY - 45 - steamOff);
+      ctx.stroke();
+    }
 
-    // Bottom slate-teal plinth
+    // Friendly Barista standing right behind the open-air cart counter!
+    const bx = x + 136;
+    const by = counterY - 34;
+    // White shirt + Slate-teal apron
+    ctx.fillStyle = '#fdfcf4';
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.roundRect(bx - 16, by + 11, 32, 24, [10, 10, 0, 0]);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#475f61';
+    ctx.fillRect(bx - 10, by + 18, 20, 17);
+    ctx.strokeRect(bx - 10, by + 18, 20, 17);
+    // Neck & Head
+    ctx.fillStyle = '#f0c4a0';
+    ctx.fillRect(bx - 3.5, by + 6, 7, 6);
+    ctx.beginPath();
+    ctx.ellipse(bx, by, 8.8, 9.5, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    // Hair & Cap
+    ctx.fillStyle = '#3b2820';
+    ctx.beginPath();
+    ctx.arc(bx, by - 3, 9, Math.PI, 0);
+    ctx.fill();
     ctx.fillStyle = '#5b7779';
-    ctx.fillRect(x, y + h - 13, w, 13);
-    ctx.strokeRect(x, y + h - 13, w, 13);
+    ctx.beginPath();
+    ctx.arc(bx, by - 4.5, 9, Math.PI, 0);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillRect(bx - 10, by - 6, 20, 3);
+    // Eyes & Smile
+    ctx.fillStyle = ink;
+    ctx.beginPath();
+    ctx.arc(bx - 3, by - 0.5, 1.3, 0, Math.PI * 2);
+    ctx.arc(bx + 3, by - 0.5, 1.3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#7a4b3a';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.arc(bx, by + 2.5, 3.2, 0.15 * Math.PI, 0.85 * Math.PI);
+    ctx.stroke();
 
-    // --- Wall-Mounted Lantern Sconces on Left & Right Walls (exact photo!) ---
+    // Glass Pastry / Menu Display Case on right side of counter (bright sky-blue glass!)
+    const caseX = x + 188;
+    const caseY = counterY - 30;
+    const caseW = 86;
+    const caseH = 30;
+    ctx.fillStyle = '#7ed2f6';
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(caseX, caseY, caseW, caseH, [5, 5, 0, 0]);
+    ctx.fill();
+    // Diagonal glass glint
+    ctx.fillStyle = '#b4e8fc';
+    ctx.beginPath();
+    ctx.moveTo(caseX + 12, caseY + caseH);
+    ctx.lineTo(caseX + 30, caseY);
+    ctx.lineTo(caseX + 44, caseY);
+    ctx.lineTo(caseX + 26, caseY + caseH);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeRect(caseX, caseY, caseW, caseH);
+
+    // Unlocked Menu Item Icons neatly displayed inside the cart display case!
+    const unlocked = this.engine.unlockedItems;
+    ctx.font = '15px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('☕', caseX + 14, caseY + 22);
+    if (unlocked.milkshakes) ctx.fillText('🥤', caseX + 35, caseY + 22);
+    if (unlocked.toasties) ctx.fillText('🧀', caseX + 55, caseY + 22);
+    if (unlocked.sandwiches) ctx.fillText('🥪', caseX + 74, caseY + 22);
+
+    // --- Flanking Wall-Mounted Lantern Sconces on the Canopy Posts! ---
     const drawSconce = (sx, sy, side) => {
-      const lx = sx + side * 16;
-      // Slate-teal J-bracket
+      const lx = sx + side * 14;
       ctx.strokeStyle = ink;
-      ctx.lineWidth = 6.5;
+      ctx.lineWidth = 5.5;
       ctx.lineCap = 'round';
       ctx.beginPath();
       ctx.moveTo(sx, sy);
-      ctx.quadraticCurveTo(sx + side * 16, sy + 2, lx, sy - 10);
+      ctx.quadraticCurveTo(sx + side * 14, sy + 2, lx, sy - 8);
       ctx.stroke();
       ctx.strokeStyle = '#5b7779';
-      ctx.lineWidth = 3;
+      ctx.lineWidth = 2.6;
       ctx.stroke();
 
-      // White trapezoid glass lantern
       ctx.fillStyle = '#ffffff';
       ctx.strokeStyle = ink;
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.moveTo(lx - 8, sy - 23);
-      ctx.lineTo(lx + 8, sy - 23);
-      ctx.lineTo(lx + 5, sy - 9);
-      ctx.lineTo(lx - 5, sy - 9);
+      ctx.moveTo(lx - 7, sy - 20);
+      ctx.lineTo(lx + 7, sy - 20);
+      ctx.lineTo(lx + 4.5, sy - 8);
+      ctx.lineTo(lx - 4.5, sy - 8);
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
 
-      // Warm brown triangular cap + finial
       ctx.fillStyle = '#b46236';
       ctx.beginPath();
-      ctx.moveTo(lx - 10, sy - 23);
-      ctx.lineTo(lx, sy - 33);
-      ctx.lineTo(lx + 10, sy - 23);
+      ctx.moveTo(lx - 9, sy - 20);
+      ctx.lineTo(lx, sy - 29);
+      ctx.lineTo(lx + 9, sy - 20);
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
       ctx.beginPath();
-      ctx.arc(lx, sy - 35, 2.5, 0, Math.PI * 2);
+      ctx.arc(lx, sy - 31, 2.2, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
 
-      // Soft warm glow
       const glowA = dayProgress > 0.6 ? 0.45 : 0.16;
-      const g = ctx.createRadialGradient(lx, sy - 16, 1, lx, sy - 16, 18);
+      const g = ctx.createRadialGradient(lx, sy - 14, 1, lx, sy - 14, 16);
       g.addColorStop(0, `rgba(255, 240, 165, ${glowA})`);
       g.addColorStop(1, 'rgba(255, 240, 165, 0)');
       ctx.fillStyle = g;
       ctx.beginPath();
-      ctx.arc(lx, sy - 16, 18, 0, Math.PI * 2);
+      ctx.arc(lx, sy - 14, 16, 0, Math.PI * 2);
       ctx.fill();
     };
-    drawSconce(x, y + 66, -1);
-    drawSconce(x + w, y + 66, 1);
+    drawSconce(x + 14, y + 66, -1);
+    drawSconce(x + w - 14, y + 66, 1);
 
-    // --- Bright Sky-Blue Window with Crisp Diagonal Glass Glint + Barista Inside! ---
-    const winX = x + 28;
-    const winY = y + 54;
-    const winW = 154;
-    const winH = 64;
-    // Bright sky-blue glass fill (exact photo!)
-    ctx.fillStyle = '#7ed2f6';
-    ctx.fillRect(winX, winY, winW, winH);
-
-    // Crisp diagonal pale-blue glass reflections
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(winX, winY, winW, winH);
-    ctx.clip();
-    ctx.fillStyle = '#b4e8fc';
-    ctx.beginPath();
-    ctx.moveTo(winX + 18, winY + winH);
-    ctx.lineTo(winX + 58, winY);
-    ctx.lineTo(winX + 78, winY);
-    ctx.lineTo(winX + 38, winY + winH);
-    ctx.closePath();
-    ctx.fill();
-    ctx.beginPath();
-    ctx.moveTo(winX + 72, winY + winH);
-    ctx.lineTo(winX + 112, winY);
-    ctx.lineTo(winX + 122, winY);
-    ctx.lineTo(winX + 82, winY + winH);
-    ctx.closePath();
-    ctx.fill();
-
-    // Friendly Barista behind the glass window (semi-tinted nicely so glass stays bright!)
-    const bx = winX + 78;
-    const by = winY + 28;
-    ctx.fillStyle = '#fdfcf4';
-    ctx.beginPath();
-    ctx.roundRect(bx - 13, by + 10, 26, 26, [8, 8, 0, 0]);
-    ctx.fill();
-    ctx.fillStyle = '#475f61';
-    ctx.fillRect(bx - 8, by + 17, 16, 20);
-    ctx.fillStyle = '#f0c4a0';
-    ctx.beginPath();
-    ctx.ellipse(bx, by, 7.5, 8.2, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = '#3b2820';
-    ctx.beginPath();
-    ctx.arc(bx, by - 2.5, 7.8, Math.PI, 0);
-    ctx.fill();
-    ctx.fillStyle = '#1f2428';
-    ctx.beginPath();
-    ctx.arc(bx - 2.6, by - 0.5, 1.1, 0, Math.PI * 2);
-    ctx.arc(bx + 2.6, by - 0.5, 1.1, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = '#7a4b3a';
-    ctx.lineWidth = 1.2;
-    ctx.beginPath();
-    ctx.arc(bx, by + 2, 2.8, 0.15 * Math.PI, 0.85 * Math.PI);
-    ctx.stroke();
-
-    // Unlocked Menu Item Icons neatly displayed along bottom of window
-    const unlocked = this.engine.unlockedItems;
-    ctx.font = '15px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('☕', winX + 30, winY + winH - 7);
-    if (unlocked.toasties) ctx.fillText('🧀', winX + 54, winY + winH - 7);
-    if (unlocked.sandwiches) ctx.fillText('🥪', winX + 106, winY + winH - 7);
-    if (unlocked.milkshakes) ctx.fillText('🥤', winX + 132, winY + winH - 7);
-    ctx.restore();
-
-    // Window outline & warm terracotta sill (exact photo!)
+    // --- Cart Push Handle extending off the left side ---
     ctx.strokeStyle = ink;
-    ctx.lineWidth = 2.4;
-    ctx.strokeRect(winX, winY, winW, winH);
-    ctx.fillStyle = '#d4834b';
+    ctx.lineWidth = 5.5;
+    ctx.lineCap = 'round';
     ctx.beginPath();
-    ctx.roundRect(winX - 7, winY + winH - 2, winW + 14, 9, 4);
+    ctx.moveTo(x + 6, counterY + 12);
+    ctx.lineTo(x - 16, counterY + 12);
+    ctx.lineTo(x - 20, counterY + 2);
+    ctx.stroke();
+    ctx.strokeStyle = '#d4834b';
+    ctx.lineWidth = 2.6;
+    ctx.stroke();
+
+    // --- Main Ivory-Cream & Slate-Teal Cart Body (counterY -> deckY) ---
+    const bodyX = x + 6;
+    const bodyW = w - 12;
+    const bodyH = deckY - counterY;
+    ctx.fillStyle = '#fcfbe8';
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.roundRect(bodyX, counterY, bodyW, bodyH, [4, 4, 6, 6]);
     ctx.fill();
     ctx.stroke();
 
-    // --- Warm Terracotta Timber-Paneled Door (exact photo!) ---
-    const doorX = x + 206;
-    const doorY = y + 54;
-    const doorW = 68;
-    const doorH = 98;
-    // Light threshold step under door
-    ctx.fillStyle = '#dfeff0';
-    ctx.fillRect(doorX, y + h - 7, doorW, 7);
-    ctx.strokeRect(doorX, y + h - 7, doorW, 7);
-    // Door frame
-    ctx.fillStyle = '#b86836';
-    ctx.fillRect(doorX, doorY, doorW, doorH - 5);
-    ctx.strokeRect(doorX, doorY, doorW, doorH - 5);
-    // Inner door slab
+    // Vertical decorative wood plank seams on cart body
+    ctx.strokeStyle = '#dfd9bd';
+    ctx.lineWidth = 1.6;
+    for (let px = bodyX + 20; px < bodyX + bodyW - 10; px += 20) {
+      ctx.beginPath();
+      ctx.moveTo(px, counterY + 10);
+      ctx.lineTo(px, deckY - 10);
+      ctx.stroke();
+    }
+
+    // Warm terracotta storage cabinet doors on right side of cart front
     ctx.fillStyle = '#cc7a43';
-    ctx.fillRect(doorX + 5, doorY + 5, doorW - 10, doorH - 12);
-    ctx.strokeRect(doorX + 5, doorY + 5, doorW - 10, doorH - 12);
-    // Bright blue glass upper window with diagonal glint
-    ctx.fillStyle = '#7ed2f6';
-    ctx.fillRect(doorX + 13, doorY + 13, doorW - 26, 32);
-    ctx.fillStyle = '#b4e8fc';
-    ctx.beginPath();
-    ctx.moveTo(doorX + 18, doorY + 45);
-    ctx.lineTo(doorX + 35, doorY + 13);
-    ctx.lineTo(doorX + 46, doorY + 13);
-    ctx.lineTo(doorX + 29, doorY + 45);
-    ctx.closePath();
-    ctx.fill();
     ctx.strokeStyle = ink;
     ctx.lineWidth = 2;
-    ctx.strokeRect(doorX + 13, doorY + 13, doorW - 26, 32);
-    // Lower inset wooden panel
-    ctx.fillStyle = '#b46232';
-    ctx.fillRect(doorX + 13, doorY + 53, doorW - 26, 32);
-    ctx.strokeRect(doorX + 13, doorY + 53, doorW - 26, 32);
-    // Crisp white vertical handle (exact photo!)
+    ctx.beginPath();
+    ctx.roundRect(bodyX + bodyW - 88, counterY + 12, 74, bodyH - 22, 3);
+    ctx.fill();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(bodyX + bodyW - 51, counterY + 12);
+    ctx.lineTo(bodyX + bodyW - 51, deckY - 10);
+    ctx.stroke();
+    // Little white handles on cabinet doors
     ctx.fillStyle = '#ffffff';
-    ctx.fillRect(doorX + 7, doorY + 46, 4.5, 11);
-    ctx.strokeRect(doorX + 7, doorY + 46, 4.5, 11);
+    ctx.fillRect(bodyX + bodyW - 56, counterY + 20, 3, 8);
+    ctx.fillRect(bodyX + bodyW - 49, counterY + 20, 3, 8);
 
-    // OPEN / PREP door sign
+    // OPEN / PREP badge mounted cleanly in the center of the cart front (clear of the wheels!)
     const isOpen = this.engine.phase === 'open';
     ctx.fillStyle = isOpen ? '#2e8b57' : '#c04438';
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 1.8;
     ctx.beginPath();
-    ctx.roundRect(doorX + 16, doorY + 21, 36, 16, 4);
+    ctx.roundRect(bodyX + 104, counterY + 14, 56, 20, 5);
     ctx.fill();
+    ctx.stroke();
     ctx.fillStyle = '#ffffff';
-    ctx.font = '800 9px "Plus Jakarta Sans", sans-serif';
+    ctx.font = '800 10.5px "Plus Jakarta Sans", sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText(isOpen ? 'OPEN' : 'PREP', doorX + 34, doorY + 32);
+    ctx.fillText(isOpen ? 'OPEN' : 'PREP', bodyX + 132, counterY + 28);
 
-    // --- Signature Slate-Teal & Ice-Mint Striped Scalloped Awning (exact photo!) ---
-    const awTopX = x + 22;
-    const awTopW = w - 44;
-    const awBotX = x + 12;
-    const awBotW = w - 24;
-    const awTopY = y + 24;
-    const awBotY = y + 54;
+    // Slate-teal metal chassis frame along bottom of cart body
+    ctx.fillStyle = '#5b7779';
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 2.2;
+    ctx.fillRect(bodyX - 2, deckY - 9, bodyW + 4, 11);
+    ctx.strokeRect(bodyX - 2, deckY - 9, bodyW + 4, 11);
+
+    // Warm terracotta wooden countertop overhanging cart body!
+    ctx.fillStyle = '#d4834b';
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.roundRect(x - 2, counterY - 3, w + 4, 11, 4);
+    ctx.fill();
+    ctx.stroke();
+
+    // --- Large Vintage Spoked Cart Wheels (resting cleanly on sidewalk y + h!) ---
+    const drawCartWheel = (wx, wy, r) => {
+      // Dark rubber outer tire
+      ctx.fillStyle = '#3a4a4d';
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.arc(wx, wy, r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Warm terracotta wooden rim
+      ctx.fillStyle = '#d4834b';
+      ctx.beginPath();
+      ctx.arc(wx, wy, r - 4.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Inner cutout
+      ctx.fillStyle = '#eef3f4';
+      ctx.beginPath();
+      ctx.arc(wx, wy, r - 8.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Spokes
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 2;
+      for (let i = 0; i < 8; i++) {
+        const ang = (i / 8) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(wx, wy);
+        ctx.lineTo(wx + Math.cos(ang) * (r - 8.5), wy + Math.sin(ang) * (r - 8.5));
+        ctx.stroke();
+      }
+
+      // Center brass/slate hubcap
+      ctx.fillStyle = '#5b7779';
+      ctx.beginPath();
+      ctx.arc(wx, wy, 5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    };
+
+    // Stabilizer support leg in center-left + two big spoked wheels!
+    ctx.fillStyle = '#475f61';
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 2;
+    ctx.fillRect(x + w / 2 - 4, deckY + 2, 8, 20);
+    ctx.strokeRect(x + w / 2 - 4, deckY + 2, 8, 20);
+    ctx.fillRect(x + w / 2 - 10, y + h - 4, 20, 4);
+    ctx.strokeRect(x + w / 2 - 10, y + h - 4, 20, 4);
+
+    drawCartWheel(x + 58, y + h - 22, 22);
+    drawCartWheel(x + w - 58, y + h - 22, 22);
+
+    // --- Signature Slate-Teal & Ice-Mint Striped Scalloped Canopy Roof! ---
+    const awTopX = x + 6;
+    const awTopW = w - 12;
+    const awBotX = x - 8;
+    const awBotW = w + 16;
+    const awTopY = y + 8;
+    const awBotY = y + 36;
     const stripes = 10;
     const tStep = awTopW / stripes;
     const bStep = awBotW / stripes;
+
+    // Rounded slate-teal top cornice bar above awning
+    ctx.fillStyle = '#5b7779';
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.roundRect(awTopX - 6, awTopY - 7, awTopW + 12, 9, 4);
+    ctx.fill();
+    ctx.stroke();
 
     for (let i = 0; i < stripes; i++) {
       const tx0 = awTopX + i * tStep;
@@ -788,7 +861,7 @@ export class StreetRenderer {
       ctx.fill();
       ctx.stroke();
 
-      // Shaded scalloped bottom hem (exact photo!)
+      // Shaded scalloped bottom hem
       ctx.fillStyle = isDark ? '#3a5254' : '#bfd4d6';
       ctx.beginPath();
       ctx.arc((bx0 + bx1) / 2, awBotY, bStep / 2, 0, Math.PI);
@@ -797,15 +870,12 @@ export class StreetRenderer {
       ctx.stroke();
     }
 
-    // --- Charming Left & Right Sidewalk Props from the Attached Photo! ---
-    // Left: Wall shelf + cute outlined bar stool
-    ctx.fillStyle = '#d4834b';
+    // --- Sidewalk Props Beside the Cart (Same Exact Spots!) ---
+    // Left: Cute outlined bar stool
+    const stX = x - 36;
+    const stY = y + 120;
     ctx.strokeStyle = ink;
     ctx.lineWidth = 2;
-    ctx.fillRect(x - 22, y + 102, 22, 6);
-    ctx.strokeRect(x - 22, y + 102, 22, 6);
-    const stX = x - 34;
-    const stY = y + 120;
     ctx.beginPath();
     ctx.moveTo(stX - 9, stY + 5);
     ctx.lineTo(stX - 12, y + h);
@@ -820,10 +890,9 @@ export class StreetRenderer {
     ctx.fill();
     ctx.stroke();
 
-    // Right: Terracotta A-frame coffee-bean chalkboard sign (exact photo!)
+    // Right: Terracotta A-frame coffee-bean chalkboard sign
     const afX = x + w + 10;
     const afY = y + 118;
-    // Shadow triangle behind A-frame
     ctx.fillStyle = '#3b2820';
     ctx.beginPath();
     ctx.moveTo(afX + 24, afY);
@@ -842,7 +911,6 @@ export class StreetRenderer {
     ctx.closePath();
     ctx.fill();
     ctx.stroke();
-    // Coffee bean emblem in center of A-frame
     ctx.fillStyle = '#8b4e2b';
     ctx.beginPath();
     ctx.ellipse(afX + 14, afY + 18, 5, 7, -0.15, 0, Math.PI * 2);
@@ -853,7 +921,7 @@ export class StreetRenderer {
     ctx.quadraticCurveTo(afX + 16, afY + 18, afX + 13, afY + 24);
     ctx.stroke();
 
-    // Right: Cute Potted Saguaro Cactus (or Commercial Fridge when upgraded!)
+    // Right: Potted Saguaro Cactus (or Commercial Fridge when upgraded!)
     if (this.engine.upgrades.fridge) {
       const fx = x + w + 46;
       const fy = y + 104;
@@ -873,11 +941,9 @@ export class StreetRenderer {
     } else {
       const cx = x + w + 58;
       const cy = y + h;
-      // Cactus arms & trunk
       ctx.fillStyle = '#3b9164';
       ctx.strokeStyle = ink;
       ctx.lineWidth = 2;
-      // Right cactus arm
       ctx.beginPath();
       ctx.roundRect(cx + 4, cy - 42, 14, 7, 3.5);
       ctx.fill();
@@ -886,12 +952,10 @@ export class StreetRenderer {
       ctx.roundRect(cx + 11, cy - 58, 8, 22, 4);
       ctx.fill();
       ctx.stroke();
-      // Main cactus trunk
       ctx.beginPath();
       ctx.roundRect(cx - 7, cy - 56, 14, 40, 7);
       ctx.fill();
       ctx.stroke();
-      // Terracotta pot
       ctx.fillStyle = '#e5a373';
       ctx.beginPath();
       ctx.moveTo(cx - 11, cy - 15);

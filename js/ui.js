@@ -1344,7 +1344,7 @@ export class UIController {
     const ownedUpgrades = UPGRADES.filter((u) => e.upgrades[u.id]).map((u) => u.name).join(', ') || 'None';
 
     return [
-      '=== CRUMB CAFE — 14-DAY BUSINESS REPORT CARD ===',
+      '=== CAFE CART — 14-DAY BUSINESS REPORT CARD ===',
       `Student: ${studentName}`,
       `Date: ${new Date().toLocaleDateString()}`,
       `Starting Cash: $${STARTING_CASH.toFixed(2)}`,
