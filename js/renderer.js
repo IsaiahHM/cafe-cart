@@ -429,18 +429,18 @@ export class StreetRenderer {
     ctx.ellipse(x + w / 2, y + h + 2, w / 2 + 10, 6.5, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    // --- Rooftop Slate-Teal "CAFE CART" Signboard on Twin Posts ---
+    // --- Rooftop Slate-Teal "CAFE CART" Signboard on Twin Posts (raised cleanly above barista!) ---
     const signX = x + 46;
-    const signY = y - 34;
+    const signY = y - 48;
     const signW = w - 92;
-    const signH = 32;
+    const signH = 30;
     ctx.fillStyle = '#475f61';
     ctx.strokeStyle = ink;
     ctx.lineWidth = 2.2;
-    ctx.fillRect(signX + 18, signY + signH, 6, 18);
-    ctx.strokeRect(signX + 18, signY + signH, 6, 18);
-    ctx.fillRect(signX + signW - 24, signY + signH, 6, 18);
-    ctx.strokeRect(signX + signW - 24, signY + signH, 6, 18);
+    ctx.fillRect(signX + 18, signY + signH, 6, 16);
+    ctx.strokeRect(signX + 18, signY + signH, 6, 16);
+    ctx.fillRect(signX + signW - 24, signY + signH, 6, 16);
+    ctx.strokeRect(signX + signW - 24, signY + signH, 6, 16);
 
     ctx.fillStyle = '#5b7779';
     ctx.fillRect(signX, signY, signW, signH);
@@ -450,12 +450,12 @@ export class StreetRenderer {
     ctx.lineWidth = 2.4;
     ctx.strokeRect(signX, signY, signW, signH);
 
-    ctx.font = '700 20px "Fredoka", sans-serif';
+    ctx.font = '700 19.5px "Fredoka", sans-serif';
     ctx.textAlign = 'center';
     ctx.fillStyle = '#263335';
-    ctx.fillText('CAFE CART', signX + signW / 2 + 1.5, signY + 23.5);
+    ctx.fillText('CAFE CART', signX + signW / 2 + 1.5, signY + 22.5);
     ctx.fillStyle = '#ffffff';
-    ctx.fillText('CAFE CART', signX + signW / 2, signY + 22);
+    ctx.fillText('CAFE CART', signX + signW / 2, signY + 21);
 
     // --- Hanging Round Espresso-Cup Sign on Curved Bracket (top-right!) ---
     const sway = Math.sin(this.animTime * 1.4) * 0.045;
@@ -517,21 +517,21 @@ export class StreetRenderer {
     ctx.stroke();
     ctx.restore();
 
-    // --- Sturdy Canopy Support Poles (Left & Right) ---
+    // --- Sturdy Canopy Support Poles (Left & Right, taller for generous headroom!) ---
     ctx.fillStyle = '#5b7779';
     ctx.strokeStyle = ink;
     ctx.lineWidth = 2.2;
-    ctx.fillRect(x + 14, y + 36, 9, 58);
-    ctx.strokeRect(x + 14, y + 36, 9, 58);
-    ctx.fillRect(x + w - 23, y + 36, 9, 58);
-    ctx.strokeRect(x + w - 23, y + 36, 9, 58);
+    ctx.fillRect(x + 14, y + 20, 9, 72);
+    ctx.strokeRect(x + 14, y + 20, 9, 72);
+    ctx.fillRect(x + w - 23, y + 20, 9, 72);
+    ctx.strokeRect(x + w - 23, y + 20, 9, 72);
 
     // --- Open-Air Serving Counter Area (Barista + Espresso Machine + Menu Display!) ---
     const counterY = y + 88;
 
     // Subtle open-air glass windbreak backdrop behind the counter
-    ctx.fillStyle = 'rgba(126, 210, 246, 0.38)';
-    ctx.fillRect(x + 23, y + 40, w - 46, counterY - (y + 40));
+    ctx.fillStyle = 'rgba(126, 210, 246, 0.34)';
+    ctx.fillRect(x + 23, y + 26, w - 46, counterY - (y + 26));
 
     // Sleek Espresso Machine on left side of counter + rising steam
     ctx.fillStyle = '#5b7779';
@@ -822,13 +822,13 @@ export class StreetRenderer {
     drawCartWheel(x + 58, y + h - 22, 22);
     drawCartWheel(x + w - 58, y + h - 22, 22);
 
-    // --- Signature Slate-Teal & Ice-Mint Striped Scalloped Canopy Roof! ---
+    // --- Signature Slate-Teal & Ice-Mint Striped Scalloped Canopy Roof (raised for full headroom!) ---
     const awTopX = x + 6;
     const awTopW = w - 12;
     const awBotX = x - 8;
     const awBotW = w + 16;
-    const awTopY = y + 8;
-    const awBotY = y + 36;
+    const awTopY = y - 6;
+    const awBotY = y + 20;
     const stripes = 10;
     const tStep = awTopW / stripes;
     const bStep = awBotW / stripes;
