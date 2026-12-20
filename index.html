@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crumb Cafe</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%23fcfbe8' stroke='%231f2428' stroke-width='4'/%3E%3Cpath d='M18 25h25c-1 14-5 19-12.5 19S19 39 18 25z' fill='%235b7779' stroke='%231f2428' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M42 28c6 0 7 9 0 10' fill='none' stroke='%231f2428' stroke-width='3.5' stroke-linecap='round'/%3E%3Cline x1='22' y1='29' x2='38' y2='29' stroke='%23dfeff0' stroke-width='2.5' stroke-linecap='round'/%3E%3Crect x='17' y='46' width='27' height='4.5' rx='2.2' fill='%23dfeff0' stroke='%231f2428' stroke-width='3'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=2" />
+</head>
+<body>
+  <div id="app">
+    <!-- Top HUD Bar -->
+    <header class="top-hud">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="40" height="40" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="32" r="29" fill="#ffffff" stroke="#1f2428" stroke-width="3.2" />
+            <circle cx="32" cy="32" r="23" fill="#ffffff" stroke="#8fe6fa" stroke-width="2.6" />
+            <path d="M20 26h22c-0.8 11.5-4.2 16-11 16S20.8 37.5 20 26z" fill="#5b7779" stroke="#1f2428" stroke-width="2.8" stroke-linejoin="round" />
+            <path d="M41.5 29c5.2 0 5.8 7.5 0 8.5" fill="none" stroke="#1f2428" stroke-width="2.8" stroke-linecap="round" />
+            <line x1="23.5" y1="29.5" x2="37.5" y2="29.5" stroke="#dfeff0" stroke-width="2.2" stroke-linecap="round" />
+            <rect x="19" y="43.5" width="24" height="4" rx="2" fill="#dfeff0" stroke="#1f2428" stroke-width="2.4" />
+          </svg>
+        </div>
+        <div>
+          <h1>Crumb Cafe</h1>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-pill day-pill">
+          <span class="stat-label">Day</span>
+          <span class="stat-value" id="hud-day">1 / 14</span>
+        </div>
+        <div class="stat-pill cash-pill">
+          <span class="stat-label">Cash</span>
+          <span class="stat-value" id="hud-cash">$15.00</span>
+        </div>
+        <div class="stat-pill rep-pill">
+          <span class="stat-label">Reputation</span>
+          <div class="rep-bar-wrap">
+            <div class="rep-bar-fill" id="hud-rep-bar" style="width: 25%"></div>
+          </div>
+          <span class="stat-value" id="hud-rep">25%</span>
+        </div>
+        <div class="stat-pill weather-pill" id="hud-weather-pill">
+          <span class="weather-emoji" id="hud-weather-icon">☀️</span>
+          <div>
+            <span class="stat-label" id="hud-weather-desc">Sunny</span>
+            <span class="stat-value" id="hud-temp">20°C</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button class="icon-btn" id="btn-leaderboard" title="High Score Leaderboard">🏆</button>
+        <button class="icon-btn" id="btn-sound" title="Toggle Sound">🔊</button>
+        <button class="icon-btn" id="btn-help" title="How to Play">❓</button>
+        <button class="icon-btn" id="btn-restart" title="Restart Game">🔄</button>
+      </div>
+    </header>
+
+    <!-- Main Layout -->
+    <main class="main-grid">
+      <!-- Left / Center Stage: Street Canvas + Day Controls -->
+      <section class="stage-column">
+        <!-- Compact reminder banner while student completes an interactive tutorial step -->
+        <div class="tut-action-banner hidden" id="tut-action-banner">
+          <div class="tut-action-left">
+            <span class="tut-action-text" id="tut-action-text">🎯 Buy a pack of Coffee Cups!</span>
+            <div class="tut-checklist hidden" id="tut-checklist"></div>
+          </div>
+          <button class="tut-skip-btn" id="btn-tut-skip-mini">Skip Guide</button>
+        </div>
+
+        <div class="canvas-card">
+          <div class="canvas-header">
+            <div class="clock-badge">
+              <span class="dot" id="open-dot"></span>
+              <span id="sim-status-text">PREP PHASE — Open when ready!</span>
+              <span class="clock-time" id="sim-clock">07:00 AM</span>
+            </div>
+            <div class="sim-controls" id="sim-controls">
+              <button class="speed-btn active" data-speed="1">1x</button>
+              <button class="speed-btn" data-speed="2">2x</button>
+              <button class="speed-btn" data-speed="4">4x</button>
+              <button class="skip-btn" id="btn-skip-day" disabled>Skip ⏭</button>
+            </div>
+          </div>
+
+          <div class="canvas-wrap">
+            <canvas id="street-canvas" width="840" height="400"></canvas>
+            <!-- Start Screen Overlay -->
+            <div class="overlay" id="start-overlay">
+              <div class="overlay-card start-card">
+                <div class="start-emojis">☕ 🥤 🧀 🥪</div>
+                <h2>Welcome to Crumb Cafe!</h2>
+                <p>
+                  You have <strong>$15.00</strong> and <strong>14 days</strong> to earn as much money as you can!
+                </p>
+                <div class="start-rules">
+                  <div class="rule-item">
+                    <span>📦</span>
+                    <div><strong>Buy Smart Every Morning:</strong> Bigger packs cost less per unit, and you can press <strong>↩ Undo</strong> on any item before opening. Watch out—50% of leftover fresh food spoils overnight!</div>
+                  </div>
+                  <div class="rule-item">
+                    <span>🍽️</span>
+                    <div><strong>Make Tasty Recipes:</strong> More balanced ingredients make customers love your food &amp; drinks even more—just balance quality against your <strong>Cost to Make</strong>!</div>
+                  </div>
+                  <div class="rule-item">
+                    <span>⭐</span>
+                    <div><strong>Unlock Upgrades:</strong> Start with Coffee, then unlock <strong>Milkshakes ($30)</strong>, <strong>Toasties ($50)</strong>, <strong>Sandwiches ($50)</strong>, and the <strong>Commercial Fridge ($30)</strong>!</div>
+                  </div>
+                </div>
+                <button class="primary-btn large-btn" id="btn-start-game">Start Day 1 →</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Ticker & Mid-day Price Bar -->
+          <div class="live-footer">
+            <div class="live-metrics">
+              <span>Sold Today: <strong id="live-sold">0</strong></span>
+              <span>Money Made: <strong id="live-rev">$0.00</strong></span>
+              <span>Walked Away: <strong id="live-missed">0</strong></span>
+            </div>
+            <div class="live-tip" id="live-tip">
+              💡 Tip: Check the weather forecast before buying stock!
+            </div>
+          </div>
+        </div>
+
+        <!-- Morning Forecast & Insights Bar -->
+        <div class="forecast-card" id="forecast-card">
+          <div class="forecast-left">
+            <span class="forecast-badge">📰 Morning Market Brief</span>
+            <p id="morning-brief-text">Cool morning breeze! Hot coffee will be in high demand today.</p>
+            <div class="event-banner hidden" id="morning-event-banner"></div>
+          </div>
+          <div class="forecast-right">
+            <span class="tomorrow-label">Tomorrow's Forecast:</span>
+            <span class="tomorrow-val" id="tomorrow-forecast">🌤️ Mild (19°C)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Supplies & Menu before opening -> Menu only once open -->
+      <aside class="control-column">
+        <div class="panel-header-bar" id="open-menu-header" style="display: none;">
+          <h2 id="panel-header-title">Menu</h2>
+          <span class="panel-phase-pill open" id="panel-phase-pill">Shop Open</span>
+        </div>
+
+        <div class="panel-tabs prep-tabs" id="prep-tabs">
+          <button class="tab-btn active" data-tab="inventory">📦 Supplies</button>
+          <button class="tab-btn" data-tab="recipes">🍽️ Menu</button>
+        </div>
+
+        <!-- Supplies Panel (Visible before day starts) -->
+        <div class="tab-panel active" id="tab-inventory">
+          <div class="panel-intro">
+            <span>Stock up before opening Day <strong id="inv-day-num">1</strong>. Purchases aren't final until you open shop!</span>
+          </div>
+          <div class="inventory-list" id="inventory-list"></div>
+        </div>
+
+        <!-- Menu Panel (Visible once the day starts) -->
+        <div class="tab-panel" id="tab-recipes">
+          <div class="menu-selector" id="recipe-menu-selector"></div>
+          <div id="recipe-editor"></div>
+        </div>
+
+        <!-- Bottom Action Bar -->
+        <div class="action-footer">
+          <div class="readiness-check" id="readiness-check"></div>
+          <button class="primary-btn open-shop-btn" id="btn-open-shop">
+            🚀 Open Shop for Day 1
+          </button>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- End of Day Summary Modal -->
+  <div class="modal-backdrop hidden" id="eod-modal">
+    <div class="modal-card eod-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker">END OF DAY REPORT</span>
+          <h2 id="eod-title">Day 1 Financial Summary</h2>
+        </div>
+        <div class="eod-profit-badge" id="eod-profit-badge">+$0.00</div>
+      </div>
+
+      <div class="eod-grid">
+        <div class="eod-section">
+          <h3>💰 Money Made &amp; Spent</h3>
+          <table class="pnl-table">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Sold</th>
+                <th>Money In</th>
+                <th>Cost</th>
+                <th>You Kept</th>
+              </tr>
+            </thead>
+            <tbody id="eod-pnl-body"></tbody>
+          </table>
+          <div class="pnl-summary" id="eod-pnl-summary"></div>
+        </div>
+
+        <div class="eod-section">
+          <h3>💬 Customer Feedback</h3>
+          <div class="feedback-list" id="eod-feedback"></div>
+
+          <h3 style="margin-top: 14px;">❄️ Overnight Spoilage</h3>
+          <div class="spoilage-box" id="eod-spoilage"></div>
+
+          <div class="lesson-box" id="eod-lesson"></div>
+        </div>
+      </div>
+
+      <div class="charts-two-col">
+        <div class="eod-chart-section">
+          <h3>💰 Your Money Over Time</h3>
+          <canvas id="cash-chart" width="340" height="125"></canvas>
+        </div>
+        <div class="eod-chart-section">
+          <h3>⭐ Reputation Over Time</h3>
+          <canvas id="rep-chart" width="340" height="125"></canvas>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="primary-btn large-btn" id="btn-next-day">Continue to Day 2 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Final 14-Day Game Over Modal -->
+  <div class="modal-backdrop hidden" id="gameover-modal">
+    <div class="modal-card gameover-card">
+      <div class="gameover-header">
+        <div class="trophy" id="go-trophy">🏆</div>
+        <span class="modal-kicker">14-DAY CHALLENGE COMPLETE</span>
+        <h2 id="go-rank">Café Tycoon!</h2>
+        <p id="go-subtitle">You turned $30.00 into a thriving neighborhood café.</p>
+      </div>
+
+      <div class="go-stats-grid" id="go-stats-grid"></div>
+
+      <div class="charts-two-col">
+        <div class="go-breakdown">
+          <h3>💰 Your Money Over 14 Days</h3>
+          <canvas id="final-chart" width="330" height="140"></canvas>
+        </div>
+        <div class="go-breakdown">
+          <h3>⭐ Reputation Over 14 Days</h3>
+          <canvas id="final-rep-chart" width="330" height="140"></canvas>
+        </div>
+      </div>
+
+      <div class="go-lessons" id="go-lessons"></div>
+
+      <div class="go-leaderboard-box" id="go-leaderboard-box">
+        <div class="lb-save-row" id="lb-save-row">
+          <input type="text" id="lb-name-input" maxlength="24" placeholder="Enter your name to save score..." />
+          <button class="secondary-btn" id="btn-save-score">🏆 Save to Leaderboard</button>
+        </div>
+        <div id="go-leaderboard-list"></div>
+      </div>
+
+      <div class="modal-footer go-footer-actions">
+        <div class="report-actions">
+          <button class="secondary-btn" id="btn-copy-report">📋 Copy Report</button>
+          <button class="secondary-btn" id="btn-print-report">🖨️ Print Report</button>
+        </div>
+        <button class="primary-btn large-btn" id="btn-play-again">🔄 Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- High Score Leaderboard Modal -->
+  <div class="modal-backdrop hidden" id="leaderboard-modal">
+    <div class="modal-card help-card">
+      <div class="modal-header">
+        <h2>🏆 Crumb Cafe Leaderboard</h2>
+        <button class="close-btn" id="btn-close-lb">✕</button>
+      </div>
+      <div id="modal-leaderboard-list"></div>
+      <div class="modal-footer" style="margin-top: 14px;">
+        <button class="secondary-btn" id="btn-clear-lb">Clear Scores</button>
+        <button class="primary-btn" id="btn-close-lb-2">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Day 1 Interactive Tutorial Modal (Only before Day 1 starts) -->
+  <div class="overlay hidden" id="tutorial-overlay">
+    <div class="overlay-card tut-fullscreen-card">
+      <div class="tut-modal-top">
+        <span class="tutorial-badge" id="tut-step-badge">🎓 Day 1 Guide · Step 1 of 6</span>
+        <button class="tut-skip-btn" id="btn-tut-skip">Skip Guide</button>
+      </div>
+      <div class="tut-big-emoji" id="tut-big-emoji">🌤️</div>
+      <h2 id="tut-title">Check Today's Weather!</h2>
+      <p class="tut-big-body" id="tut-body"></p>
+      <div class="tut-highlight-box hidden" id="tut-tip-box"></div>
+      <div class="tut-modal-footer">
+        <div class="tut-dots" id="tut-dots"></div>
+        <button class="primary-btn large-btn" id="btn-tut-next">Got It! Next Step →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Morning Stock Disaster Alert Modal (Days 7-13, before day starts) -->
+  <div class="modal-backdrop hidden" id="disaster-modal">
+    <div class="modal-card help-card disaster-card">
+      <div class="tut-big-emoji" id="dis-emoji">🐀</div>
+      <span class="modal-kicker" style="color: var(--red);">MORNING EMERGENCY!</span>
+      <h2 id="dis-title" style="margin: 4px 0 8px;">Rat Infestation Overnight!</h2>
+      <p id="dis-desc" class="tut-big-body"></p>
+      <div class="dis-chip-list" id="dis-list"></div>
+      <p id="dis-total" class="dis-total"></p>
+      <div class="modal-footer" style="justify-content: center;">
+        <button class="primary-btn large-btn" id="btn-close-disaster">Got It — Time to Restock</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Help Modal -->
+  <div class="modal-backdrop hidden" id="help-modal">
+    <div class="modal-card help-card">
+      <div class="modal-header">
+        <h2>🎓 How to Play Crumb Cafe</h2>
+        <button class="close-btn" id="btn-close-help">✕</button>
+      </div>
+      <div class="help-content">
+        <p><strong>Goal:</strong> Start with <strong>$15.00</strong> and earn the most money possible after <strong>14 days</strong>!</p>
+        <ul>
+          <li><strong>1. Buy Supplies Before Opening:</strong> You can only buy stock in the morning before opening shop. Bigger packs cost less per <code>100g</code>, <code>L</code>, or item—look for the <strong>⬆ Buy to make more</strong> tag to see what's limiting your stock, and press <strong>↩ Undo</strong> next to any item before you open.</li>
+          <li><strong>2. Watch Perishables (❄️) &amp; Stock Risks:</strong> <strong>50%</strong> of leftover fresh food (Milk, Cheese, Ham &amp; Tomato, Rolls, Meat, Salad, Ice Cream, Whipped Topping) spoils overnight! The <strong>Commercial Fridge ($30)</strong> cuts spoilage down to <strong>20%</strong>. Also avoid hoarding giant stockpiles late in the game in case of a rare morning stock disaster!</li>
+          <li><strong>3. Make Balanced, Generous Recipes:</strong> Adding more ingredients makes customers more likely to buy and love your item—even at max! Customers only complain about "too much" if <em>one</em> ingredient is way higher than the others, or if an ingredient is too skimpy.</li>
+          <li><strong>4. Grow Reputation Before Raising Prices:</strong> When your Reputation is low, keep prices competitive (adjust in <strong>5¢</strong> steps or type any price up to <strong>$10.00</strong>) so people buy! As your Reputation climbs toward 100%, customers will happily pay higher prices.</li>
+          <li><strong>5. Match the Weather &amp; Unlock Upgrades:</strong> Watch pedestrian thought bubbles and outfits! Cold &amp; snowy days favor <strong>Coffee &amp; Toasties</strong>; warm &amp; hot days favor <strong>Milkshakes &amp; Sandwiches</strong>. Unlock <strong>Milkshakes ($30)</strong>, <strong>Toasties ($50)</strong>, and <strong>Sandwiches ($50)</strong> under <strong>⭐ Upgrades</strong> to serve <strong>Meal Combos</strong>!</li>
+          <li><strong>6. Live Shop Controls:</strong> Once open, adjust recipes and prices anytime in the <strong>Menu</strong> panel. If you sell out of everything, the day automatically fast-forwards to closing time!</li>
+        </ul>
+      </div>
+      <div class="modal-footer">
+        <button class="primary-btn" id="btn-close-help-2">Got It!</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js?v=3"></script>
+</body>
+</html>
