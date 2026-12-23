@@ -1,8 +1,8 @@
 // Entry point & 60fps animation loop for Café Venture
 
-import { GameEngine } from './engine.js?v=6';
-import { StreetRenderer } from './renderer.js?v=6';
-import { UIController } from './ui.js?v=6';
+import { GameEngine } from './engine.js?v=7';
+import { StreetRenderer } from './renderer.js?v=7';
+import { UIController } from './ui.js?v=7';
 
 const engine = new GameEngine();
 const canvas = document.getElementById('street-canvas');

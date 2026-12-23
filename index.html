@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <div id="app">
@@ -168,6 +168,18 @@
 
       <!-- Right Column: Supplies & Menu before opening -> Menu only once open -->
       <aside class="control-column">
+        <!-- Sticky Mobile Cash Bar (visible on phones/tablets when scrolling supplies) -->
+        <div class="mobile-sticky-hud" id="mobile-sticky-hud">
+          <div class="m-hud-left">
+            <span class="m-hud-day" id="m-hud-day">Day 1/14</span>
+            <span class="m-hud-weather" id="m-hud-weather">🌤️ 20°C</span>
+          </div>
+          <div class="m-hud-cash">
+            <span>Cash:</span>
+            <strong id="m-hud-cash">$15.00</strong>
+          </div>
+        </div>
+
         <div class="panel-header-bar" id="open-menu-header" style="display: none;">
           <h2 id="panel-header-title">Menu</h2>
           <span class="panel-phase-pill open" id="panel-phase-pill">Shop Open</span>
@@ -375,6 +387,6 @@
     </div>
   </div>
 
-  <script type="module" src="js/main.js?v=6"></script>
+  <script type="module" src="js/main.js?v=7"></script>
 </body>
 </html>

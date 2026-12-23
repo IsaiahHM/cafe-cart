@@ -391,7 +391,10 @@ export class UIController {
 
   renderLiveFrame() {
     // Lightweight per-frame HUD update during open day
-    document.getElementById('hud-cash').textContent = `$${this.engine.cash.toFixed(2)}`;
+    const cashStr = `$${this.engine.cash.toFixed(2)}`;
+    document.getElementById('hud-cash').textContent = cashStr;
+    const mCash = document.getElementById('m-hud-cash');
+    if (mCash) mCash.textContent = cashStr;
     const rep = Math.round(this.engine.reputation);
     document.getElementById('hud-rep').textContent = `${rep}%`;
     document.getElementById('hud-rep-bar').style.width = `${rep}%`;
@@ -427,8 +430,15 @@ export class UIController {
   renderHud() {
     const e = this.engine;
     const weather = e.getTodayWeather();
+    const cashStr = `$${e.cash.toFixed(2)}`;
     document.getElementById('hud-day').textContent = `${e.day} / ${TOTAL_DAYS}`;
-    document.getElementById('hud-cash').textContent = `$${e.cash.toFixed(2)}`;
+    document.getElementById('hud-cash').textContent = cashStr;
+    const mCash = document.getElementById('m-hud-cash');
+    if (mCash) mCash.textContent = cashStr;
+    const mDay = document.getElementById('m-hud-day');
+    if (mDay) mDay.textContent = `Day ${e.day}/${TOTAL_DAYS}`;
+    const mWeather = document.getElementById('m-hud-weather');
+    if (mWeather) mWeather.textContent = `${weather.icon} ${weather.temp}°C`;
     const rep = Math.round(e.reputation);
     document.getElementById('hud-rep').textContent = `${rep}%`;
     document.getElementById('hud-rep-bar').style.width = `${rep}%`;
