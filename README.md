@@ -14,3 +14,9 @@ Open `index.html` through any static web server, e.g.:
 python3 -m http.server 8000
 ```
 Then visit `http://localhost:8000/`.
+
+## Copyright & License
+Copyright © 2026 IsaiahHM. All rights reserved.
+
+This project and its source code, artwork, and assets are proprietary. No part of this software may be copied, modified, distributed, or used commercially without prior written permission from the copyright holder.
+
